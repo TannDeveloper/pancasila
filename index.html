@@ -272,11 +272,11 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 2: PERTANYAAN PEMANTIK (STUDI KASUS ANDI) ==================== -->
+    <!-- ==================== SLIDE 2: PERTANYAAN PEMANTIK (TANPA JAWABAN + SLOT FOTO BLUR WAJAH) ==================== -->
     <section class="slide bg-cream-100" data-title="01 · Pertanyaan Pemantik">
       <div class="blob-bg w-96 h-96 bg-amberSoft-100 top-10 right-10"></div>
 
-      <div class="relative z-10 max-w-5xl mx-auto w-full space-y-6">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
         <div class="reveal-up flex items-center gap-3">
           <span class="px-3.5 py-1 rounded-full bg-amberSoft-500 text-white font-display font-bold text-xs">01 · Pertanyaan Pemantik</span>
           <span class="text-xs font-bold text-warm-subtle uppercase tracking-wider">Studi Kasus Mahasiswa</span>
@@ -286,39 +286,54 @@
           Yuk bayangkan cerita teman kita ini dulu...
         </h2>
 
-        <!-- Kartu Cerita Studi Kasus Andi -->
-        <div class="reveal-up delay-200 bg-white rounded-3xl p-6 sm:p-8 border-2 border-amberSoft-500/30 shadow-float relative">
-          <div class="flex flex-col sm:flex-row gap-5 items-start">
-            <div class="w-14 h-14 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0 text-2xl font-bold">
-              💻
-            </div>
+        <!-- Grid 2 Kolom: Kiri Cerita & Pertanyaan | Kanan Slot Ilustrasi Foto (Blur Wajah) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          
+          <!-- Kolom Kiri: Kartu Cerita Studi Kasus Bitriq (Tanpa Jawaban) -->
+          <div class="lg:col-span-7 reveal-up delay-200 bg-white rounded-3xl p-6 sm:p-8 border-2 border-amberSoft-500/30 shadow-float flex flex-col justify-between space-y-5">
             <div class="space-y-4">
-              <div class="inline-block px-3 py-1 rounded-full bg-cream-100 text-warm-muted text-xs font-bold">
-                Kisah Bitriq & Aplikasi Kasir Warung
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0 text-xl font-bold">
+                  💻
+                </div>
+                <div class="inline-block px-3 py-1 rounded-full bg-cream-100 text-warm-muted text-xs font-bold">
+                  Kisah Bitriq & Aplikasi Kasir Warung
+                </div>
               </div>
-              <p class="text-warm-ink text-base sm:text-xl leading-relaxed font-semibold">
+
+              <p class="text-warm-ink text-base sm:text-lg leading-relaxed font-semibold">
                 “Ada seorang mahasiswa bernama <span class="text-amberSoft-600 font-extrabold">Bitriq</span> yang sedang mengerjakan proyek aplikasi kasir gratis untuk membantu pedagang kecil di sekitar kampusnya. Supaya aplikasinya cepat viral dan laku dijual ke investor, Bitriq diam-diam menyisipkan kode pelacak untuk mengumpulkan data lokasi dan riwayat transaksi pedagang tanpa memberi tahu mereka.”
               </p>
-              <div class="p-4 rounded-2xl bg-amberSoft-50 border border-amberSoft-500/25">
-                <p class="font-display font-extrabold text-warm-ink text-base sm:text-lg">
-                  🤔 Menurut teman-teman, apakah inovasi Bitriq ini masih bisa disebut sebagai kemajuan teknologi?
-                </p>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-amberSoft-50 border border-amberSoft-500/30">
+              <p class="font-display font-extrabold text-warm-ink text-base sm:text-lg leading-snug">
+                🤔 Menurut teman-teman, apakah inovasi Bitriq ini masih bisa disebut sebagai kemajuan teknologi?
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Placeholder Ilustrasi Foto Orang (Blur Wajah) -->
+          <div class="lg:col-span-5 reveal-up delay-300">
+            <div class="h-full min-h-[300px] sm:min-h-[340px] bg-white rounded-3xl p-4 border border-stone-200/80 shadow-soft flex flex-col">
+              <!-- Area Bingkai Foto (Ganti konten di dalam div ini dengan tag <img> Anda) -->
+              <div class="relative flex-1 w-full rounded-2xl overflow-hidden bg-gradient-to-b from-cream-100 via-amberSoft-50 to-stone-200/70 border-2 border-dashed border-stone-300 flex flex-col items-center justify-end pt-8">
+                
+                <!-- Dekorasi sudut bingkai -->
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/85 backdrop-blur-sm text-[11px] font-bold text-warm-subtle border border-stone-200/70">
+                  Ilustrasi Tokoh: Bitriq
+                </span>
+
+                <!-- Siluet Ilustrasi Orang dengan Efek Blur di Bagian Wajah -->
+                <div class="relative flex flex-col items-center select-none pointer-events-none">
+                  <!-- Kepala + Efek Blur Wajah -->
+                  <div class="relative w-24 h-24 rounded-full bg-stone-400/75 shadow-inner flex items-center justify-center">
+                    <img src="./ilustrasi.png" alt="Bitriq">
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Refleksi Singkat & Hangat -->
-        <div class="reveal-up delay-300 bg-sageSoft-50/90 border border-sageSoft-500/25 rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-warm-ink text-sm sm:text-base">Canggih secara teknis belum tentu maju secara manusiawi</h3>
-            <p class="text-warm-muted text-sm leading-relaxed mt-1">
-              Menulis kode pelacak memang butuh skill pemrograman. Tapi tanpa kejujuran dan izin, niat baik membantu pedagang malah berubah menjadi pengkhianatan kepercayaan. Di sinilah <strong>Pancasila hadir sebagai filter etis</strong> agar skill kita tetap memuliakan manusia.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -1007,7 +1022,7 @@
             Terima Kasih & Tanya Jawab
           </h2>
           <p class="text-warm-muted text-base sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            Silakan teman-teman jika ada tanggapan soal kasus Andi tadi, kritik, atau pertanyaan seputar materi kita hari ini. Mari diskusi santai!
+            Silakan teman-teman jika ada tanggapan soal kasus Bitriq tadi, kritik, atau pertanyaan seputar materi kita hari ini. Mari diskusi santai!
           </p>
         </div>
 
