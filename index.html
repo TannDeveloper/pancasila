@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pancasila sebagai Paradigma dan Filter Etis Iptek di Era Digital</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito untuk nuansa hangat, ramah, dan humble -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF7',
+              100: '#FAF6EE',
+              200: '#F3ECE0',
+            },
+            warm: {
+              ink: '#292524',
+              muted: '#57534E',
+              subtle: '#78716C',
+            },
+            amberSoft: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            sageSoft: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              500: '#10B981',
+              600: '#059669',
+            },
+            skySoft: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+            },
+            coralSoft: {
+              50: '#FFF1F2',
+              100: '#FFE4E6',
+              500: '#F43F5E',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(41, 37, 36, 0.05), 0 4px 12px -2px rgba(41, 37, 36, 0.03)',
+            'float': '0 20px 40px -10px rgba(245, 158, 11, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pengaturan Scroll Snap ala Frontend-Slides */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFDF7;
+      color: #292524;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .slides-wrapper {
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      min-height: 100vh;
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.5rem 1.5rem 4.5rem;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        padding: 3rem 4rem 4.5rem;
+      }
+    }
+
+    /* Animasi lembut saat slide masuk layar */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-active .reveal-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Dekorasi blob organik pastel yang halus */
+    .blob-bg {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Custom scrollbar tipis dan ramah */
+    .slides-wrapper::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slides-wrapper::-webkit-scrollbar-track {
+      background: #FAF6EE;
+    }
+    .slides-wrapper::-webkit-scrollbar-thumb {
+      background: #E7E5E4;
+      border-radius: 9999px;
+    }
+    .slides-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #D6D3D1;
+    }
+
+    /* Gaya cetak PDF apabila diperlukan */
+    @media print {
+      .slides-wrapper {
+        height: auto;
+        overflow: visible;
+        scroll-snap-type: none;
+      }
+      .slide {
+        min-height: 100vh;
+        page-break-after: always;
+        break-after: page;
+      }
+      .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .nav-controls, .progress-container {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberSoft-100 selection:text-warm-ink">
+
+  <!-- Progress Bar di Bagian Paling Atas -->
+  <div class="progress-container fixed top-0 left-0 right-0 h-1.5 bg-cream-200 z-50">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-amberSoft-500 via-sageSoft-500 to-skySoft-500 transition-all duration-300 ease-out" style="width: 6.66%;"></div>
+  </div>
+
+  <!-- Indikator Halaman & Navigasi Mengambang di Bawah -->
+  <div class="nav-controls fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-white/90 backdrop-blur-md border border-stone-200/80 px-4 py-2 rounded-full shadow-soft">
+    <button id="prevBtn" aria-label="Slide sebelumnya" class="p-2 rounded-full hover:bg-cream-100 active:scale-95 transition text-warm-ink disabled:opacity-35 disabled:pointer-events-none">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    
+    <div class="flex items-center gap-2 px-2">
+      <span id="slideCounter" class="font-display font-bold text-xs sm:text-sm text-warm-ink tracking-wide">01 / 15</span>
+      <span class="hidden sm:inline text-stone-300">•</span>
+      <span id="slideTitleHint" class="hidden sm:inline text-xs font-semibold text-warm-subtle max-w-[200px] truncate">Sampul Presentasi</span>
+    </div>
+
+    <button id="nextBtn" aria-label="Slide berikutnya" class="p-2 rounded-full hover:bg-cream-100 active:scale-95 transition text-warm-ink disabled:opacity-35 disabled:pointer-events-none">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Container Utama Semua Slide -->
+  <main id="slidesContainer" class="slides-wrapper">
+
+    <!-- ==================== SLIDE 1: SAMPUL & TIM ==================== -->
+    <section class="slide bg-cream-50" data-title="Sampul & Tim">
+      <div class="blob-bg w-80 h-80 bg-amberSoft-100 -top-10 -left-10"></div>
+      <div class="blob-bg w-96 h-96 bg-sageSoft-100 bottom-0 right-0"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Kolom Kiri: Judul & Identitas Kampus -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="reveal-up inline-flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs tracking-wide">
+              ✨ Pendidikan Pancasila
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs tracking-wide">
+              Kelompok 11 — PraboGo
+            </span>
+          </div>
+
+          <h1 class="reveal-up delay-100 font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.6rem] text-warm-ink leading-[1.2] tracking-tight">
+            Peran Nilai-Nilai Pancasila sebagai <span class="text-amberSoft-600 underline decoration-amberSoft-500/40 decoration-4 underline-offset-4">Paradigma</span> dan <span class="text-sageSoft-600 underline decoration-sageSoft-500/40 decoration-4 underline-offset-4">Filter Etis</span> dalam Pengembangan Iptek di Era Digital
+          </h1>
+
+          <p class="reveal-up delay-200 text-warm-muted text-base sm:text-lg leading-relaxed max-w-2xl">
+            Obrolan santai tapi bermakna tentang bagaimana anak Teknik Informatika merancang teknologi yang tidak cuma canggih, tapi juga punya hati dan memanusiakan sesama.
+          </p>
+
+          <div class="reveal-up delay-300 pt-2 flex items-center gap-3 text-sm font-semibold text-warm-subtle">
+            <div class="w-10 h-10 rounded-2xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </div>
+            <div>
+              <div class="text-warm-ink font-display font-bold">Program Studi Teknik Informatika</div>
+              <div>Politeknik Negeri Jember · 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Anggota Tim -->
+        <div class="lg:col-span-5 reveal-up delay-200">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-soft">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+              <span class="font-display font-bold text-sm text-warm-ink flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amberSoft-500"></span>
+                Tim Penyusun (PraboGo)
+              </span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-100 text-warm-subtle">6 Mahasiswa</span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex items-center justify-between p-2.5 rounded-2xl bg-cream-50 hover:bg-amberSoft-50/60 transition">
+                <span class="font-bold text-warm-ink">Abimanyu Nur Wirayudha</span>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200/70 text-warm-muted">E41263100</span>
+              </li>
+              <li class="flex items-center justify-between p-2.5 rounded-2xl bg-cream-50 hover:bg-sageSoft-50/60 transition">
+                <span class="font-bold text-warm-ink">Ghaly Lanang Yanoar</span>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200/70 text-warm-muted">E41262263</span>
+              </li>
+              <li class="flex items-center justify-between p-2.5 rounded-2xl bg-cream-50 hover:bg-skySoft-50/60 transition">
+                <span class="font-bold text-warm-ink">Haikal Idris</span>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200/70 text-warm-muted">E41262253</span>
+              </li>
+              <li class="flex items-center justify-between p-2.5 rounded-2xl bg-cream-50 hover:bg-amberSoft-50/60 transition">
+                <span class="font-bold text-warm-ink">Muhammad Maulana Raehan</span>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200/70 text-warm-muted">E41262536</span>
+              </li>
+              <li class="flex items-center justify-between p-2.5 rounded-2xl bg-cream-50 hover:bg-sageSoft-50/60 transition">
+                <span class="font-bold text-warm-ink">Nararya Nanda Wiyudha</span>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200/70 text-warm-muted">E41262398</span>
+              </li>
+              <li class="flex items-center justify-between p-2.5 rounded-2xl bg-cream-50 hover:bg-skySoft-50/60 transition">
+                <span class="font-bold text-warm-ink">Sultan Radi</span>
+                <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200/70 text-warm-muted">E41262463</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: PERTANYAAN PEMANTIK (STUDI KASUS ANDI) ==================== -->
+    <section class="slide bg-cream-100" data-title="01 · Pertanyaan Pemantik">
+      <div class="blob-bg w-96 h-96 bg-amberSoft-100 top-10 right-10"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto w-full space-y-6">
+        <div class="reveal-up flex items-center gap-3">
+          <span class="px-3.5 py-1 rounded-full bg-amberSoft-500 text-white font-display font-bold text-xs">01 · Pertanyaan Pemantik</span>
+          <span class="text-xs font-bold text-warm-subtle uppercase tracking-wider">Studi Kasus Mahasiswa</span>
+        </div>
+
+        <h2 class="reveal-up delay-100 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-warm-ink">
+          Yuk bayangkan cerita teman kita ini dulu...
+        </h2>
+
+        <!-- Kartu Cerita Studi Kasus Andi -->
+        <div class="reveal-up delay-200 bg-white rounded-3xl p-6 sm:p-8 border-2 border-amberSoft-500/30 shadow-float relative">
+          <div class="flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-14 h-14 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0 text-2xl font-bold">
+              💻
+            </div>
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 rounded-full bg-cream-100 text-warm-muted text-xs font-bold">
+                Kisah Andi & Aplikasi Kasir Warung
+              </div>
+              <p class="text-warm-ink text-base sm:text-xl leading-relaxed font-semibold">
+                “Ada seorang mahasiswa bernama <span class="text-amberSoft-600 font-extrabold">Andi</span> yang sedang mengerjakan proyek aplikasi kasir gratis untuk membantu pedagang kecil di sekitar kampusnya. Supaya aplikasinya cepat viral dan laku dijual ke investor, Andi diam-diam menyisipkan kode pelacak untuk mengumpulkan data lokasi dan riwayat transaksi pedagang tanpa memberi tahu mereka.”
+              </p>
+              <div class="p-4 rounded-2xl bg-amberSoft-50 border border-amberSoft-500/25">
+                <p class="font-display font-extrabold text-warm-ink text-base sm:text-lg">
+                  🤔 Menurut teman-teman, apakah inovasi Andi ini masih bisa disebut sebagai kemajuan teknologi?
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Refleksi Singkat & Hangat -->
+        <div class="reveal-up delay-300 bg-sageSoft-50/90 border border-sageSoft-500/25 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-warm-ink text-sm sm:text-base">Canggih secara teknis belum tentu maju secara manusiawi</h3>
+            <p class="text-warm-muted text-sm leading-relaxed mt-1">
+              Menulis kode pelacak memang butuh skill pemrograman. Tapi tanpa kejujuran dan izin, niat baik membantu pedagang malah berubah menjadi pengkhianatan kepercayaan. Di sinilah <strong>Pancasila hadir sebagai filter etis</strong> agar skill kita tetap memuliakan manusia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: LATAR BELAKANG ==================== -->
+    <section class="slide bg-cream-50" data-title="02 · Latar Belakang">
+      <div class="blob-bg w-80 h-80 bg-skySoft-100 -bottom-10 left-10"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-skySoft-100 text-skySoft-600 font-display font-bold text-xs">02 · Latar Belakang</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Teknologi Abad ke-21 Itu Bermata Dua</h2>
+          <p class="text-warm-muted text-sm sm:text-base max-w-3xl">
+            AI, IoT, <em>big data</em>, hingga otomasi digital bikin hidup serba praktis. Tapi kalau melaju tanpa rem moral, dampaknya bisa berbalik merugikan kita sendiri.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <!-- Kartu Peluang -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-6 sm:p-7 border border-sageSoft-500/30 shadow-soft space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-sageSoft-600 uppercase tracking-wider">Sisi Terang</span>
+                <h3 class="font-display font-extrabold text-xl text-warm-ink">Peluang & Kemudahan</h3>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm sm:text-base text-warm-muted">
+              <li class="flex items-start gap-3 bg-sageSoft-50/60 p-3 rounded-2xl">
+                <span class="text-sageSoft-600 font-bold">✓</span>
+                <span>Akses belajar, komunikasi, dan peluang ekonomi jauh lebih terbuka lebar.</span>
+              </li>
+              <li class="flex items-start gap-3 bg-sageSoft-50/60 p-3 rounded-2xl">
+                <span class="text-sageSoft-600 font-bold">✓</span>
+                <span>Pekerjaan lebih efisien dan layanan publik makin cepat dijangkau warga.</span>
+              </li>
+              <li class="flex items-start gap-3 bg-sageSoft-50/60 p-3 rounded-2xl">
+                <span class="text-sageSoft-600 font-bold">✓</span>
+                <span>Inovasi berbasis data membantu memecahkan masalah di berbagai bidang.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kartu Risiko -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-6 sm:p-7 border border-amberSoft-500/30 shadow-soft space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-amberSoft-600 uppercase tracking-wider">Sisi Rawan</span>
+                <h3 class="font-display font-extrabold text-xl text-warm-ink">Risiko Jika “Bebas Nilai”</h3>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm sm:text-base text-warm-muted">
+              <li class="flex items-start gap-3 bg-amberSoft-50/60 p-3 rounded-2xl">
+                <span class="text-amberSoft-600 font-bold">!</span>
+                <span>Krisis kemanusiaan: martabat manusia tergeser demi efisiensi semata.</span>
+              </li>
+              <li class="flex items-start gap-3 bg-amberSoft-50/60 p-3 rounded-2xl">
+                <span class="text-amberSoft-600 font-bold">!</span>
+                <span>Kerusakan lingkungan akibat eksploitasi teknologi tanpa kepedulian ekologis.</span>
+              </li>
+              <li class="flex items-start gap-3 bg-amberSoft-50/60 p-3 rounded-2xl">
+                <span class="text-amberSoft-600 font-bold">!</span>
+                <span>Kesenjangan sosial melebar dan data pribadi pengguna disalahgunakan.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: KONSEP DASAR ==================== -->
+    <section class="slide bg-cream-100" data-title="03 · Konsep Dasar">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">03 · Konsep Dasar (Surajiyo, 2020)</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Ilmu Itu Netral atau Punya Nilai?</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Ada dua cara pandang besar dalam melihat hubungan antara ilmu pengetahuan dan nilai moral.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Bebas Nilai -->
+          <div class="reveal-up delay-100 bg-white/80 rounded-3xl p-6 border border-stone-200/80 shadow-soft space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-stone-100 text-warm-subtle text-xs font-bold">Pandangan 1 · Value-Free</span>
+            <h3 class="font-display font-extrabold text-xl text-warm-ink">Ilmu Bebas Nilai</h3>
+            <div class="space-y-3 text-sm text-warm-muted">
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <div class="text-xs font-bold text-warm-subtle">Sifat Ilmu</div>
+                <p class="font-semibold text-warm-ink mt-0.5">Dianggap netral sepenuhnya, lepas dari urusan moral maupun budaya.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <div class="text-xs font-bold text-warm-subtle">Fokus Utama</div>
+                <p class="font-semibold text-warm-ink mt-0.5">Hanya mengejar rasionalitas dan efisiensi teknis.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <div class="text-xs font-bold text-warm-subtle">Posisi di Indonesia</div>
+                <p class="font-semibold text-warm-ink mt-0.5">Ditolak karena rawan mengabaikan dampak sosial dan kemanusiaan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terikat Nilai Pancasila -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-6 border-2 border-sageSoft-500/40 shadow-soft space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 text-xs font-bold">Pandangan 2 · Value-Bound</span>
+            <h3 class="font-display font-extrabold text-xl text-warm-ink">Terikat Nilai: Pancasila</h3>
+            <div class="space-y-3 text-sm text-warm-muted">
+              <div class="p-3 rounded-2xl bg-sageSoft-50/70">
+                <div class="text-xs font-bold text-sageSoft-600">Sifat Ilmu</div>
+                <p class="font-semibold text-warm-ink mt-0.5">Selalu berkaitan dengan nilai masyarakat dan tanggung jawab pembuatnya.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-sageSoft-50/70">
+                <div class="text-xs font-bold text-sageSoft-600">Fokus Utama</div>
+                <p class="font-semibold text-warm-ink mt-0.5">Menyelaraskan kecanggihan teknis, etika, dan kemaslahatan bersama.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-sageSoft-50/70">
+                <div class="text-xs font-bold text-sageSoft-600">Posisi di Indonesia</div>
+                <p class="font-semibold text-warm-ink mt-0.5">Menjadi kompas etis yang memandang manusia secara utuh.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callout Manusia Monopluralis -->
+        <div class="reveal-up delay-300 bg-white rounded-2xl p-5 border border-skySoft-500/30 shadow-soft flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <span class="px-3.5 py-1.5 rounded-xl bg-skySoft-100 text-skySoft-600 font-display font-extrabold text-xs shrink-0">
+            Manusia Monopluralis
+          </span>
+          <p class="text-sm text-warm-muted leading-relaxed">
+            Menurut <strong>Notonagoro & Kaelan</strong>, manusia adalah makhluk individu sekaligus sosial, jasmani sekaligus rohani, serta ciptaan Tuhan. Artinya, teknologi tidak boleh mereduksi manusia sekadar menjadi baris data atau angka statistik semata.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: KERANGKA FILOSOFIS ==================== -->
+    <section class="slide bg-cream-50" data-title="04 · Kerangka Filosofis">
+      <div class="blob-bg w-80 h-80 bg-amberSoft-100 bottom-10 right-10"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs">04 · Kerangka Filosofis</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Tiga Dimensi Pengembangan Ilmu di Dunia TI</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Biar gampang dipahami, mari kita terjemahkan tiga landasan filsafat ilmu ke dalam keseharian anak informatika.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          <!-- Ontologis -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center font-display font-extrabold text-lg">01</div>
+              <span class="inline-block text-xs font-bold text-skySoft-600 uppercase tracking-wider">Ontologis · Apa Objeknya?</span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Manusia Dilihat Utuh</h3>
+              <p class="text-sm text-warm-muted leading-relaxed">
+                Manusia dan alam tidak boleh direduksi cuma jadi titik data atau komoditas bisnis yang bebas dieksploitasi.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-skySoft-50 text-xs sm:text-sm text-warm-ink">
+              <span class="font-bold text-skySoft-600">Konteks TI:</span> Pengguna aplikasi adalah warga yang punya hak privasi, bukan sekadar target profil iklan.
+            </div>
+          </div>
+
+          <!-- Epistemologis -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center font-display font-extrabold text-lg">02</div>
+              <span class="inline-block text-xs font-bold text-amberSoft-600 uppercase tracking-wider">Epistemologis · Bagaimana Prosesnya?</span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Jujur & Bertanggung Jawab</h3>
+              <p class="text-sm text-warm-muted leading-relaxed">
+                Pengetahuan dan sistem dibangun lewat proses yang jujur, teruji secara ilmiah, serta menghargai kearifan lokal.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amberSoft-50 text-xs sm:text-sm text-warm-ink">
+              <span class="font-bold text-amberSoft-600">Konteks TI:</span> Melatih model AI dengan dataset valid tanpa memanipulasi skor akurasi atau plagiat kode.
+            </div>
+          </div>
+
+          <!-- Aksiologis -->
+          <div class="reveal-up delay-300 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center font-display font-extrabold text-lg">03</div>
+              <span class="inline-block text-xs font-bold text-sageSoft-600 uppercase tracking-wider">Aksiologis · Untuk Apa Tujuannya?</span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Untuk Kesejahteraan Bersama</h3>
+              <p class="text-sm text-warm-muted leading-relaxed">
+                Tujuan akhir teknologi adalah menghadirkan manfaat nyata dan keadilan sosial, bukan sekadar mengejar profit.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sageSoft-50 text-xs sm:text-sm text-warm-ink">
+              <span class="font-bold text-sageSoft-600">Konteks TI:</span> Membangun sistem yang mempermudah layanan publik dan membantu UMKM naik kelas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: URGENSI ==================== -->
+    <section class="slide bg-cream-100" data-title="05 · Urgensi Era Otomasi">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">05 · Urgensi</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Kenapa Pancasila Makin Mendesak di Era Otomasi?</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Tanpa rambu nilai, percepatan teknologi justru bisa memperlebar kerentanan sosial dan lingkungan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+          <!-- Bias Algoritma -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center font-bold">⚖️</span>
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">1. Bias Algoritma</h3>
+            </div>
+            <p class="text-sm text-warm-muted">Data latih yang timpang atau berprasangka membuat keputusan AI berisiko melegitimasi ketidakadilan.</p>
+            <div class="pt-2 border-t border-stone-100 text-xs font-semibold text-amberSoft-600">
+              Peran Pancasila: Memastikan teknologi tetap menjunjung martabat setiap manusia.
+            </div>
+          </div>
+
+          <!-- Keberlanjutan Ekologis -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center font-bold">🌱</span>
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">2. Keberlanjutan Ekologis</h3>
+            </div>
+            <p class="text-sm text-warm-muted">Komputasi raksasa dan teknologi ekstraktif tanpa etika berpotensi merusak alam lintas generasi.</p>
+            <div class="pt-2 border-t border-stone-100 text-xs font-semibold text-sageSoft-600">
+              Peran Pancasila: Menyeimbangkan pemanfaatan teknologi dengan kelestarian lingkungan.
+            </div>
+          </div>
+
+          <!-- Fragmentasi Sosial -->
+          <div class="reveal-up delay-300 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center font-bold">🌐</span>
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">3. Fragmentasi Sosial</h3>
+            </div>
+            <p class="text-sm text-warm-muted">Algoritma media sosial yang mengejar interaksi sering memicu polarisasi, hoaks, dan ruang gema.</p>
+            <div class="pt-2 border-t border-stone-100 text-xs font-semibold text-skySoft-600">
+              Peran Pancasila: Nilai persatuan dan kebijaksanaan menjaga ruang digital tetap sejuk.
+            </div>
+          </div>
+
+          <!-- Kedaulatan Bangsa -->
+          <div class="reveal-up delay-400 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-coralSoft-100 text-coralSoft-500 flex items-center justify-center font-bold">🛡️</span>
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">4. Kedaulatan Bangsa</h3>
+            </div>
+            <p class="text-sm text-warm-muted">Ketergantungan penuh pada infrastruktur asing membuat data strategis nasional menjadi rentan.</p>
+            <div class="pt-2 border-t border-stone-100 text-xs font-semibold text-coralSoft-500">
+              Peran Pancasila: Mendorong kemandirian riset & inovasi nasional (UU No. 11/2019).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: SILA 1 & 2 ==================== -->
+    <section class="slide bg-cream-50" data-title="06 · Sila 1 & 2 dalam TI">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs">06 · Implementasi Sila</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Sila 1 & 2 dalam Rekayasa Perangkat Lunak</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Nilai ketuhanan dan kemanusiaan diterjemahkan langsung menjadi etika ngoding sehari-hari.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+          <!-- Sila 1 -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-6 sm:p-7 border border-amberSoft-500/30 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-bold">
+                Sila 1 · Ketuhanan Yang Maha Esa
+              </span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Akal Budi sebagai Amanah Moral</h3>
+              <ul class="space-y-2.5 text-sm text-warm-muted">
+                <li class="flex items-start gap-2.5"><span class="text-amberSoft-600 font-bold">•</span> Setiap teknologi yang dibangun punya pertanggungjawaban moral.</li>
+                <li class="flex items-start gap-2.5"><span class="text-amberSoft-600 font-bold">•</span> Menolak keras plagiarisme kode dan manipulasi data pengujian.</li>
+                <li class="flex items-start gap-2.5"><span class="text-amberSoft-600 font-bold">•</span> Berhati-hati terhadap inovasi yang merusak martabat kehidupan.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-amberSoft-50 text-xs sm:text-sm text-warm-ink">
+              <strong class="text-amberSoft-600">Praktik Mahasiswa:</strong> Jujur menyusun laporan praktikum dan mencantumkan lisensi/sumber kode <em>open-source</em>.
+            </div>
+          </div>
+
+          <!-- Sila 2 -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-6 sm:p-7 border border-skySoft-500/30 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-skySoft-100 text-skySoft-600 text-xs font-bold">
+                Sila 2 · Kemanusiaan yang Adil dan Beradab
+              </span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Hak & Martabat sebagai Batas</h3>
+              <ul class="space-y-2.5 text-sm text-warm-muted">
+                <li class="flex items-start gap-2.5"><span class="text-skySoft-600 font-bold">•</span> Melindungi data pribadi pengguna sesuai <strong>UU PDP No. 27/2022</strong>.</li>
+                <li class="flex items-start gap-2.5"><span class="text-skySoft-600 font-bold">•</span> Sistem yang memengaruhi hak warga harus transparan dan adil.</li>
+                <li class="flex items-start gap-2.5"><span class="text-skySoft-600 font-bold">•</span> Desain inklusif yang ramah bagi teman-teman penyandang disabilitas.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-skySoft-50 text-xs sm:text-sm text-warm-ink">
+              <strong class="text-skySoft-600">Praktik Mahasiswa:</strong> Menerapkan standar aksesibilitas UI dan tidak pernah menyimpan <em>password</em> sebagai <em>plain text</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SILA 3 & 4 ==================== -->
+    <section class="slide bg-cream-100" data-title="07 · Sila 3 & 4 di Ruang Digital">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">07 · Implementasi Sila</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Sila 3 & 4 di Ruang Digital</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Menjaga persatuan di dunia maya sekaligus membangun tata kelola teknologi yang demokratis.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+          <!-- Sila 3 -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-6 sm:p-7 border border-sageSoft-500/30 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 text-xs font-bold">
+                Sila 3 · Persatuan Indonesia
+              </span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Merawat Kebinekaan Online</h3>
+              <ul class="space-y-2.5 text-sm text-warm-muted">
+                <li class="flex items-start gap-2.5"><span class="text-sageSoft-600 font-bold">•</span> Mengembangkan platform yang merangkul keragaman budaya dan daerah.</li>
+                <li class="flex items-start gap-2.5"><span class="text-sageSoft-600 font-bold">•</span> Moderasi konten untuk menekan hoaks serta ujaran kebencian.</li>
+                <li class="flex items-start gap-2.5"><span class="text-sageSoft-600 font-bold">•</span> Mendorong kolaborasi riset teknologi antarwilayah di Indonesia.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-sageSoft-50 text-xs sm:text-sm text-warm-ink">
+              <strong class="text-sageSoft-600">Sikap Pengembang:</strong> Tidak merancang umpan berita (<em>feed</em>) yang sengaja memancing amarah demi mengejar klik.
+            </div>
+          </div>
+
+          <!-- Sila 4 -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-6 sm:p-7 border border-amberSoft-500/30 shadow-soft flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-bold">
+                Sila 4 · Kerakyatan & Permusyawaratan
+              </span>
+              <h3 class="font-display font-extrabold text-xl text-warm-ink">Tata Kelola Partisipatif</h3>
+              <ul class="space-y-2.5 text-sm text-warm-muted">
+                <li class="flex items-start gap-2.5"><span class="text-amberSoft-600 font-bold">•</span> Regulasi AI dan siber melibatkan akademisi, industri, pemerintah, dan warga.</li>
+                <li class="flex items-start gap-2.5"><span class="text-amberSoft-600 font-bold">•</span> Kebijakan digital yang terbuka, transparan, dan akuntabel.</li>
+                <li class="flex items-start gap-2.5"><span class="text-amberSoft-600 font-bold">•</span> Kebebasan berekspresi di ruang digital diimbangi tanggung jawab.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-amberSoft-50 text-xs sm:text-sm text-warm-ink">
+              <strong class="text-amberSoft-600">Sikap Pengembang:</strong> Melibatkan pengguna akhir secara aktif saat melakukan uji coba sistem (<em>user testing</em>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: SILA 5 ==================== -->
+    <section class="slide bg-cream-50" data-title="08 · Sila 5: Keadilan Digital">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-5">
+        <div class="reveal-up space-y-1.5">
+          <span class="px-3.5 py-1 rounded-full bg-skySoft-100 text-skySoft-600 font-display font-bold text-xs">08 · Implementasi Sila</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Sila 5: Teknologi yang Merangkul Semua</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Teknologi baru layak disebut kemajuan bangsa jika manfaatnya dirasakan secara adil (Farhatin, 2025).</p>
+        </div>
+
+        <!-- Perbandingan Dihindari vs Arah Sila 5 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="reveal-up delay-100 bg-white/80 rounded-2xl p-5 border border-stone-200/80">
+            <span class="text-xs font-bold text-warm-subtle uppercase">Yang Perlu Dihindari</span>
+            <h3 class="font-display font-extrabold text-lg text-warm-ink mt-1">Teknologi Eksklusif & Terpusat</h3>
+            <p class="text-sm text-warm-muted mt-1.5">Inovasi hanya dinikmati kelompok mapan di kota besar, sementara daerah pinggiran makin tertinggal (kesenjangan digital).</p>
+          </div>
+
+          <div class="reveal-up delay-200 bg-white rounded-2xl p-5 border-2 border-sageSoft-500/40 shadow-soft">
+            <span class="text-xs font-bold text-sageSoft-600 uppercase">Arah Sila ke-5</span>
+            <h3 class="font-display font-extrabold text-lg text-warm-ink mt-1">Teknologi Inklusif & Memberdayakan</h3>
+            <p class="text-sm text-warm-muted mt-1.5">Pemerataan infrastruktur dan solusi digital sederhana yang mempersempit jurang ketimpangan.</p>
+          </div>
+        </div>
+
+        <!-- 5 Sasaran Pemerataan -->
+        <div class="reveal-up delay-300 space-y-3 pt-1">
+          <div class="text-xs font-bold text-warm-subtle uppercase tracking-wider">Lima Sasaran Utama Pemerataan Digital</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft text-center space-y-1.5">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center text-lg">📍</div>
+              <h4 class="font-display font-extrabold text-sm text-warm-ink">Wilayah 3T</h4>
+              <p class="text-xs text-warm-muted">Tertinggal, terdepan, terluar</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft text-center space-y-1.5">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center text-lg">🏪</div>
+              <h4 class="font-display font-extrabold text-sm text-warm-ink">UMKM Lokal</h4>
+              <p class="text-xs text-warm-muted">Akses pasar & pencatatan usaha</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft text-center space-y-1.5">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center text-lg">🌾</div>
+              <h4 class="font-display font-extrabold text-sm text-warm-ink">Petani</h4>
+              <p class="text-xs text-warm-muted">Info budidaya & rantai pasok</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft text-center space-y-1.5">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center text-lg">⛵</div>
+              <h4 class="font-display font-extrabold text-sm text-warm-ink">Nelayan</h4>
+              <p class="text-xs text-warm-muted">Info cuaca & distribusi hasil</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft text-center space-y-1.5">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center text-lg">🎓</div>
+              <h4 class="font-display font-extrabold text-sm text-warm-ink">Pendidik</h4>
+              <p class="text-xs text-warm-muted">Akses belajar yang merata</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: STUDI KASUS 1 ==================== -->
+    <section class="slide bg-cream-100" data-title="09 · Studi Kasus 1: SPBE">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs">09 · Studi Kasus 1 dari 3</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Layanan Publik Digital & Perlindungan Data</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Implementasi SPBE (Perpres No. 95/2018) mempercepat urusan kependudukan dan kesehatan warga.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+          <!-- Step 1 -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-5 border border-stone-200/80 shadow-soft space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs">1 · Masalah</span>
+            <h3 class="font-display font-extrabold text-lg text-warm-ink">Cepat, tapi Rentan</h3>
+            <p class="text-sm text-warm-muted leading-relaxed">Insiden kebocoran data dan peretasan menunjukkan keamanan siber sektor publik masih perlu diperkuat.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-5 border border-stone-200/80 shadow-soft space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-coralSoft-100 text-coralSoft-500 font-display font-bold text-xs">2 · Dampak</span>
+            <h3 class="font-display font-extrabold text-lg text-warm-ink">Privasi Terancam</h3>
+            <p class="text-sm text-warm-muted leading-relaxed">Data pribadi yang bocor merugikan hak warga dan perlahan menggerus kepercayaan masyarakat.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal-up delay-300 bg-white rounded-3xl p-5 border border-stone-200/80 shadow-soft space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-skySoft-100 text-skySoft-600 font-display font-bold text-xs">3 · Uji Sila</span>
+            <h3 class="font-display font-extrabold text-lg text-warm-ink">Sila 2 & Sila 4</h3>
+            <p class="text-sm text-warm-muted leading-relaxed"><strong>Sila 2:</strong> hak privasi warga wajib dijaga. <strong>Sila 4:</strong> akuntabilitas penyelenggara atas data publik.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal-up delay-400 bg-white rounded-3xl p-5 border-2 border-sageSoft-500/40 shadow-soft space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">4 · Solusi</span>
+            <h3 class="font-display font-extrabold text-lg text-warm-ink">Privacy by Design</h3>
+            <p class="text-sm text-warm-muted leading-relaxed">Tegakkan UU No. 27/2022, lakukan audit keamanan berkala, dan tanamkan privasi sejak awal merancang sistem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: STUDI KASUS 2 & 3 ==================== -->
+    <section class="slide bg-cream-50" data-title="10 · Studi Kasus 2 & 3">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">10 · Studi Kasus 2 & 3</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Kesenjangan Wilayah 3T & Ekosistem UMKM</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Bagaimana nilai Pancasila mengawal pemerataan akses dan keadilan ekonomi digital.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+          <!-- Kasus 2 -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center text-xl">📡</div>
+              <div>
+                <span class="text-xs font-bold text-skySoft-600">Kasus 2 · Sila 3 & Sila 5</span>
+                <h3 class="font-display font-extrabold text-lg text-warm-ink">Akses Digital di Wilayah 3T</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <span class="font-bold text-warm-ink">Kondisi:</span> <span class="text-warm-muted">Kota menikmati internet ngebut, sementara daerah 3T masih terkendala sinyal, listrik, dan perangkat (Farhatin, 2025).</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <span class="font-bold text-warm-ink">Risiko:</span> <span class="text-warm-muted">Peluang belajar dan ekonomi tertinggal, konektivitas antardaerah terhambat.</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-skySoft-50">
+                <span class="font-bold text-skySoft-600">Solusi:</span> <span class="text-warm-ink">Pemerataan infrastruktur, literasi komunitas, dan aplikasi ringan ramah kuota (<em>offline-first</em>).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kasus 3 -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center text-xl">🌿</div>
+              <div>
+                <span class="text-xs font-bold text-sageSoft-600">Kasus 3 · Sila 1, 2 & Sila 5</span>
+                <h3 class="font-display font-extrabold text-lg text-warm-ink">Agritech & UMKM Lokal</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <span class="font-bold text-warm-ink">Kondisi:</span> <span class="text-warm-muted">Platform digital membuka pasar baru, tapi skema komisi yang mencekik justru melemahkan posisi tawar petani & UMKM.</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-cream-50">
+                <span class="font-bold text-warm-ink">Analisis:</span> <span class="text-warm-muted">Dibutuhkan transparansi harga, bagi hasil yang adil, serta pendampingan yang jujur.</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-sageSoft-50">
+                <span class="font-bold text-sageSoft-600">Solusi:</span> <span class="text-warm-ink">Membangun platform ekonomi kerakyatan yang benar-benar memberdayakan produsen lokal.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: TANTANGAN ==================== -->
+    <section class="slide bg-cream-100" data-title="11 · Tantangan Nyata">
+      <div class="relative z-10 max-w-5xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs">11 · Tantangan</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Tiga Tantangan Menerapkan Nilai Pancasila</h2>
+          <p class="text-warm-muted text-sm sm:text-base">Realita hambatan yang sering ditemui dalam pengembangan Iptek di Indonesia.</p>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <!-- Tantangan 1 -->
+          <div class="reveal-up delay-100 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center font-display font-extrabold text-lg shrink-0">01</div>
+            <div class="sm:w-1/3">
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">Komersialisasi Berlebih</h3>
+            </div>
+            <p class="sm:w-2/3 text-sm text-warm-muted">
+              Modal dan perhatian sering mengalir ke fitur yang cepat mendatangkan profit, sementara solusi sosial dan lingkungan terpinggirkan.
+            </p>
+          </div>
+
+          <!-- Tantangan 2 -->
+          <div class="reveal-up delay-200 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center font-display font-extrabold text-lg shrink-0">02</div>
+            <div class="sm:w-1/3">
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">Ketergantungan Eksternal</h3>
+            </div>
+            <p class="sm:w-2/3 text-sm text-warm-muted">
+              Banyak perangkat lunak, model AI, dan infrastruktur <em>cloud</em> dibangun dengan asumsi budaya luar sehingga perlu adaptasi kritis.
+            </p>
+          </div>
+
+          <!-- Tantangan 3 -->
+          <div class="reveal-up delay-300 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center font-display font-extrabold text-lg shrink-0">03</div>
+            <div class="sm:w-1/3">
+              <h3 class="font-display font-extrabold text-lg text-warm-ink">Literasi Digital & Etika</h3>
+            </div>
+            <p class="sm:w-2/3 text-sm text-warm-muted">
+              Mahir memakai gawai dan AI belum otomatis berarti paham jejak digital, etika kecerdasan artifisial, maupun tanggung jawab hukumnya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: SOLUSI & AKSI MAHASISWA TI ==================== -->
+    <section class="slide bg-cream-50" data-title="12 · Solusi & Peran Mahasiswa">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-5">
+        <div class="reveal-up space-y-1">
+          <span class="px-3.5 py-1 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">12 · Solusi & Aksi Nyata</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-warm-ink">Solusi Lintas Sektor & Langkah Mahasiswa TI</h2>
+        </div>
+
+        <!-- 6 Pilar Lintas Sektor -->
+        <div class="reveal-up delay-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-sm text-warm-ink">🎓 Etika di Kampus</h3>
+            <p class="text-xs text-warm-muted mt-1">Integrasi Pancasila & etika profesi dalam studi teknologi (UU No. 12/2012).</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-sm text-warm-ink">⚖️ Ethics by Design</h3>
+            <p class="text-xs text-warm-muted mt-1">Menimbang keadilan dan dampak sosial sejak tahap perancangan awal.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-sm text-warm-ink">🔒 Privacy by Design</h3>
+            <p class="text-xs text-warm-muted mt-1">Perlindungan data pribadi menjadi standar wajib arsitektur sistem.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-sm text-warm-ink">🛡️ Keamanan & Audit</h3>
+            <p class="text-xs text-warm-muted mt-1">Tata kelola keamanan siber dan kepatuhan regulasi data pribadi.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-sm text-warm-ink">📡 Infrastruktur Merata</h3>
+            <p class="text-xs text-warm-muted mt-1">Memperluas konektivitas dan dukungan riset hingga wilayah 3T.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-soft">
+            <h3 class="font-display font-bold text-sm text-warm-ink">💛 Orientasi Kemaslahatan</h3>
+            <p class="text-xs text-warm-muted mt-1">Mengarahkan inovasi untuk menjawab persoalan nyata di masyarakat.</p>
+          </div>
+        </div>
+
+        <!-- 3 Aksi Nyata Mahasiswa TI -->
+        <div class="reveal-up delay-200 space-y-2.5 pt-1">
+          <div class="text-xs font-bold text-amberSoft-600 uppercase tracking-wider">Mulai dari Kita sebagai Mahasiswa TI</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-amberSoft-50 rounded-2xl p-4 border border-amberSoft-500/30">
+              <div class="font-display font-extrabold text-base text-warm-ink">1. Saat Belajar</div>
+              <p class="text-xs sm:text-sm text-warm-muted mt-1">Jujur secara akademik, menghargai karya orang lain, dan bebas plagiarisme.</p>
+            </div>
+            <div class="bg-skySoft-50 rounded-2xl p-4 border border-skySoft-500/30">
+              <div class="font-display font-extrabold text-base text-warm-ink">2. Saat Penelitian</div>
+              <p class="text-xs sm:text-sm text-warm-muted mt-1">Menguji dataset secara objektif, transparan, dan menghindari bias.</p>
+            </div>
+            <div class="bg-sageSoft-50 rounded-2xl p-4 border border-sageSoft-500/30">
+              <div class="font-display font-extrabold text-base text-warm-ink">3. Saat Proyek Aplikasi</div>
+              <p class="text-xs sm:text-sm text-warm-muted mt-1">Menerapkan enkripsi dasar, izin akses yang jelas, dan antarmuka inklusif.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: KESIMPULAN & REFLEKSI ==================== -->
+    <section class="slide bg-cream-100" data-title="13 · Kesimpulan & Refleksi">
+      <div class="relative z-10 max-w-6xl mx-auto w-full space-y-6">
+        <div class="reveal-up space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-skySoft-100 text-skySoft-600 font-display font-bold text-xs">13 · Kesimpulan & Refleksi</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-warm-ink">Inti Pembahasan Kita Hari Ini</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-1">
+          <!-- 3 Poin Kesimpulan -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="reveal-up delay-100 bg-white rounded-2xl p-5 border border-stone-200/80 shadow-soft flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center font-bold shrink-0">1</div>
+              <div>
+                <h3 class="font-display font-extrabold text-base sm:text-lg text-warm-ink">Ilmu Tidak Pernah Bebas Nilai</h3>
+                <p class="text-sm text-warm-muted mt-0.5">Pancasila berperan sebagai paradigma utuh pada dimensi ontologis, epistemologis, maupun aksiologis.</p>
+              </div>
+            </div>
+
+            <div class="reveal-up delay-200 bg-white rounded-2xl p-5 border border-stone-200/80 shadow-soft flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-sageSoft-100 text-sageSoft-600 flex items-center justify-center font-bold shrink-0">2</div>
+              <div>
+                <h3 class="font-display font-extrabold text-base sm:text-lg text-warm-ink">Kompas Etis Lima Sila</h3>
+                <p class="text-sm text-warm-muted mt-0.5">Menjaga martabat manusia, kelestarian alam, persatuan bangsa, tata kelola akuntabel, dan keadilan sosial.</p>
+              </div>
+            </div>
+
+            <div class="reveal-up delay-300 bg-white rounded-2xl p-5 border border-stone-200/80 shadow-soft flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-skySoft-100 text-skySoft-600 flex items-center justify-center font-bold shrink-0">3</div>
+              <div>
+                <h3 class="font-display font-extrabold text-base sm:text-lg text-warm-ink">Ukuran Kemajuan Sejati</h3>
+                <p class="text-sm text-warm-muted mt-0.5">Diukur dari manfaat, keadilan, dan tanggung jawab moral—bukan sekadar seberapa rumit algoritmanya.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Pertanyaan Reflektif -->
+          <div class="lg:col-span-5 reveal-up delay-200">
+            <div class="h-full bg-white rounded-3xl p-7 border-2 border-amberSoft-500/40 shadow-float flex flex-col justify-center space-y-4">
+              <span class="inline-block w-fit px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 font-display font-bold text-xs">
+                💭 Bahan Renungan Bareng
+              </span>
+              <blockquote class="font-display font-extrabold text-xl sm:text-2xl text-warm-ink leading-snug">
+                “Jika sebuah teknologi sangat canggih tetapi merugikan masyarakat atau melanggar hak pengguna, apakah masih layak kita kembangkan?”
+              </blockquote>
+              <p class="text-xs sm:text-sm text-warm-subtle pt-2 border-t border-stone-100">
+                Karena pada akhirnya, kode terbaik adalah kode yang membuat hidup manusia menjadi lebih bermartabat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: PENUTUP & TANYA JAWAB ==================== -->
+    <section class="slide bg-cream-50" data-title="14 · Penutup & Diskusi">
+      <div class="blob-bg w-96 h-96 bg-sageSoft-100 -top-10 left-1/4"></div>
+      <div class="blob-bg w-80 h-80 bg-amberSoft-100 bottom-10 right-1/4"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto w-full text-center space-y-6">
+        <div class="reveal-up inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-amberSoft-100 text-amberSoft-600 text-4xl shadow-soft mx-auto">
+          🙋‍♂️
+        </div>
+
+        <div class="reveal-up delay-100 space-y-3">
+          <span class="px-4 py-1.5 rounded-full bg-sageSoft-100 text-sageSoft-600 font-display font-bold text-xs">
+            Sesi Diskusi Terbuka
+          </span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-warm-ink tracking-tight">
+            Terima Kasih & Tanya Jawab
+          </h2>
+          <p class="text-warm-muted text-base sm:text-xl max-w-2xl mx-auto leading-relaxed">
+            Silakan teman-teman jika ada tanggapan soal kasus Andi tadi, kritik, atau pertanyaan seputar materi kita hari ini. Mari diskusi santai!
+          </p>
+        </div>
+
+        <div class="reveal-up delay-200 pt-4">
+          <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-6 py-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-soft text-xs sm:text-sm font-semibold text-warm-muted">
+            <span class="font-display font-extrabold text-warm-ink">Kelompok 11 — PraboGo</span>
+            <span class="hidden sm:inline text-stone-300">•</span>
+            <span>Teknik Informatika</span>
+            <span class="hidden sm:inline text-stone-300">•</span>
+            <span>Politeknik Negeri Jember · 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const container = document.getElementById('slidesContainer');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const slideTitleHint = document.getElementById('slideTitleHint');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+
+      // Fungsi memperbarui indikator UI saat berpindah slide
+      function updateUI(index) {
+        currentIndex = index;
+        const formattedCurrent = String(index + 1).padStart(2, '0');
+        const formattedTotal = String(totalSlides).padStart(2, '0');
+        slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+
+        const title = slides[index].getAttribute('data-title') || '';
+        slideTitleHint.textContent = title;
+
+        const progressPercent = ((index + 1) / totalSlides) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === totalSlides - 1;
+      }
+
+      // Berpindah ke slide tertentu secara halus
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        slides[index].scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // IntersectionObserver untuk memicu animasi masuk & mendeteksi slide aktif
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-active');
+              const idx = slides.indexOf(entry.target);
+              if (idx !== -1) {
+                updateUI(idx);
+              }
+            }
+          });
+        },
+        {
+          root: container,
+          threshold: 0.55,
+        }
+      );
+
+      slides.forEach((slide) => observer.observe(slide));
+
+      // Event listener tombol navigasi
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      // Navigasi keyboard (ArrowDown, ArrowRight, Space, PageDown, ArrowUp, ArrowLeft, PageUp)
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        }
+      });
+
+      // Aktifkan slide pertama saat halaman dimuat
+      window.addEventListener('load', () => {
+        slides[0].classList.add('is-active');
+        updateUI(0);
+      });
+    })();
+  </script>
+</body>
+</html>
